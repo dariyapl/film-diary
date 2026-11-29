@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  background-image: radial-gradient(900px 500px at 85% -10%, rgba(155,140,242,.12), transparent 60%),
+                    radial-gradient(700px 400px at -10% 10%, rgba(88,201,189,.07), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .glass { @apply bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,.25)]; }
+  .field { @apply w-full rounded-xl bg-raised border border-white/10 px-3.5 py-2.5 text-sm text-ink placeholder:text-mute/70 outline-none transition focus:border-violet/70 focus:ring-2 focus:ring-violet/20; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-mute; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-violet text-[#14121f] hover:brightness-110; }
+  .btn-ghost { @apply btn bg-white/5 border border-white/10 text-ink hover:bg-white/10; }
+  .btn-danger { @apply btn bg-rose/10 border border-rose/30 text-rose hover:bg-rose/20; }
+  .chip { @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-mute transition hover:text-ink; }
+  .chip-on { @apply border-violet/60 bg-violet/20 text-ink; }
+}
+
+/* Слайдеры оценок */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 9999px; background: #272a35; outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #9b8cf2; border: 3px solid #15161c; box-shadow: 0 0 0 1px #9b8cf2; cursor: pointer; }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #9b8cf2; border: 3px solid #15161c; cursor: pointer; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #2f3240; border-radius: 8px; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.pop { animation: pop .22s ease-out; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
